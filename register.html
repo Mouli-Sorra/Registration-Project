@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>User Registration</title>
+
+<style>
+body{
+    font-family: Arial;
+    background: linear-gradient(135deg,#667eea,#764ba2);
+    height:100vh;
+    margin:0;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+.card{
+    background:white;
+    width:400px;
+    padding:30px;
+    border-radius:16px;
+    box-shadow:0 20px 40px rgba(0,0,0,.3);
+    animation:fade 0.8s ease;
+}
+.tabs{
+    display:flex;
+    margin-bottom:20px;
+}
+.tabs button{
+    flex:1;
+    padding:12px;
+    border:none;
+    cursor:pointer;
+    font-size:16px;
+    background:#eee;
+}
+.tabs button.active{
+    background:#667eea;
+    color:white;
+}
+h2{
+    text-align:center;
+    color:#667eea;
+}
+input{
+    width:100%;
+    padding:10px;
+    margin:8px 0;
+    border-radius:6px;
+    border:1px solid #ccc;
+}
+input:focus{
+    border-color:#667eea;
+    box-shadow:0 0 5px #667eea;
+    outline:none;
+}
+.gender{
+    display:flex;
+    justify-content:space-around;
+    margin:10px 0;
+}
+.check{
+    font-size:14px;
+    margin:5px 0 10px;
+}
+button.submit{
+    width:100%;
+    padding:12px;
+    background:#667eea;
+    color:white;
+    border:none;
+    border-radius:6px;
+    font-size:16px;
+    cursor:pointer;
+}
+button.submit:hover{
+    background:#764ba2;
+    transform:scale(1.04);
+}
+@keyframes fade{
+    from{opacity:0; transform:translateY(20px);}
+    to{opacity:1;}
+}
+</style>
+
+<script>
+function togglePassword(cb,id){
+    document.getElementById(id).type = cb.checked ? "text" : "password";
+}
+</script>
+
+</head>
+<body>
+
+<div class="card">
+
+<!-- TOP BUTTONS -->
+<div class="tabs">
+    <button class="active">Register</button>
+    <button onclick="window.location.href='login.html'">Sign In</button>
+</div>
+
+<h2>Create Account</h2>
+
+<form action="register.jsp" method="post">
+
+<input name="username" placeholder="Username" required>
+
+<input id="pwd" type="password" name="password" placeholder="Password" required>
+<div class="check">
+    <input type="checkbox" onclick="togglePassword(this,'pwd')"> Show Password
+</div>
+
+<input type="email" name="email" placeholder="Email" required>
+<input name="phone" placeholder="Phone Number" required>
+
+<div class="gender">
+<label><input type="radio" name="gender" value="Male" required> Male</label>
+<label><input type="radio" name="gender" value="Female"> Female</label>
+</div>
+
+<input type="date" name="dob" required>
+
+<button class="submit">Register</button>
+</form>
+
+</div>
+
+</body>
+</html>
